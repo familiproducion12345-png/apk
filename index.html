@@ -1276,6 +1276,73 @@ linear-gradient(var(--gv-pink),var(--gv-pink)) 100% 100%/16px 2px no-repeat,line
         #app-container { height: 100% !important; }
         @media (min-width: 640px) { #app-container { height: 92vh !important; } }
     </style>
+
+<style>
+/* ===== ETAPA 3 · ESTADÍSTICAS DE ENTREGA (diseño idéntico a la referencia) =====
+   Unidad --s3u = ancho/54 (10px en pantalla de 540px); todo escala con el ancho del móvil. */
+#stage-3 { --s3u: calc(min(100vw, 540px) / 54); }
+#stage-3 .s3-close-wrap { top: calc(var(--s3u) * 4.8); left: calc(var(--s3u) * 2.2); }
+#stage-3 #btn-close-stage3 { width: calc(var(--s3u) * 6.4) !important; height: calc(var(--s3u) * 6.4) !important; border-radius: calc(var(--s3u) * 1.8) !important; background: #fff !important; color: #111 !important; border: 0 !important; box-shadow: 0 2px 10px rgba(0,0,0,.18) !important; }
+#stage-3 #btn-close-stage3 svg { width: calc(var(--s3u) * 3.2); height: calc(var(--s3u) * 3.2); stroke-width: 2; }
+html.dark #stage-3 #btn-close-stage3 { background: #2a2e37 !important; color: #fff !important; }
+
+#stage3-nav-sheet.s3x.stage3-sheet-expanded { font-family: 'Figtree','Outfit',sans-serif; font-size: var(--s3u); height: 88vh; max-height: none; padding: 0; display: flex; flex-direction: column; background: #f2f3f5; color: #17181c; border-radius: calc(var(--s3u) * 4) calc(var(--s3u) * 4) 0 0; overflow: hidden; touch-action: auto; transition: none; box-shadow: 0 -6px 25px rgba(0,0,0,.15); }
+#stage3-nav-sheet.s3x * { font-family: inherit; box-sizing: border-box; }
+#stage3-nav-sheet.s3x h2, #stage3-nav-sheet.s3x p, #stage3-nav-sheet.s3x div, #stage3-nav-sheet.s3x span { margin: 0; }
+#stage3-nav-sheet.s3x svg { display: block; overflow: visible; flex-shrink: 0; }
+#stage3-nav-sheet.s3x .s3-head { background: #fff; padding: calc(var(--s3u) * 0.9) calc(var(--s3u) * 2.2) calc(var(--s3u) * 1.2); flex-shrink: 0; border-radius: calc(var(--s3u) * 4) calc(var(--s3u) * 4) 0 0; }
+#stage3-nav-sheet.s3x .stage3-expand-handle { width: calc(var(--s3u) * 5.8); height: calc(var(--s3u) * 0.6); margin: 0 auto calc(var(--s3u) * 1.4); background: #d6d7db; }
+#stage3-nav-sheet.s3x .s3-title { font-size: calc(var(--s3u) * 2.2); line-height: calc(var(--s3u) * 3); font-weight: 700; text-align: center; color: #111; letter-spacing: -.01em; }
+#stage3-nav-sheet.s3x .s3-sub { font-size: calc(var(--s3u) * 1.9); line-height: calc(var(--s3u) * 2.6); text-align: center; color: #85888f; font-weight: 400; }
+#stage3-nav-sheet.s3x .s3-stats { display: flex; align-items: center; margin-top: calc(var(--s3u) * 1.5); height: calc(var(--s3u) * 11.4); background: #f2f3f5; border-radius: calc(var(--s3u) * 2.8); }
+#stage3-nav-sheet.s3x .s3-stat { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#stage3-nav-sheet.s3x .s3-stat-num { font-size: calc(var(--s3u) * 4); line-height: calc(var(--s3u) * 4.4); font-weight: 800; color: #111; }
+#stage3-nav-sheet.s3x .s3-stat-lbl { font-size: calc(var(--s3u) * 1.75); line-height: calc(var(--s3u) * 2.2); color: #85888f; margin-top: calc(var(--s3u) * 0.3); }
+#stage3-nav-sheet.s3x .s3-stat-sep { width: 1px; height: calc(var(--s3u) * 5.8); background: #d9dbe0; }
+#stage3-nav-sheet.s3x .s3-banner { display: flex; align-items: center; justify-content: space-between; gap: calc(var(--s3u) * 1); margin-top: calc(var(--s3u) * 2.2); min-height: calc(var(--s3u) * 8); padding: calc(var(--s3u) * 1) calc(var(--s3u) * 2); background: #e4f7ee; border-radius: calc(var(--s3u) * 2); color: #0b9b62; cursor: pointer; transition: transform .15s; }
+#stage3-nav-sheet.s3x .s3-banner:active { transform: scale(.98); }
+#stage3-nav-sheet.s3x .s3-banner-txt { font-size: calc(var(--s3u) * 1.85); line-height: calc(var(--s3u) * 2.6); font-weight: 700; }
+#stage3-nav-sheet.s3x .s3-banner-ico { display: flex; align-items: center; gap: calc(var(--s3u) * 0.9); flex-shrink: 0; }
+#stage3-nav-sheet.s3x .s3-check { width: calc(var(--s3u) * 2); height: calc(var(--s3u) * 2); color: #12a566; }
+#stage3-nav-sheet.s3x .s3-chev-r { width: calc(var(--s3u) * 1.8); height: calc(var(--s3u) * 1.8); color: #0b7f52; }
+#stage3-nav-sheet.s3x .s3-body { flex: 1; overflow-y: auto; padding: calc(var(--s3u) * 2.6) calc(var(--s3u) * 2.1) calc(var(--s3u) * 4); background: #f2f3f5; overscroll-behavior: contain; }
+#stage3-nav-sheet.s3x .s3-km { display: flex; align-items: center; justify-content: center; gap: calc(var(--s3u) * 0.6); font-size: calc(var(--s3u) * 1.7); line-height: calc(var(--s3u) * 3); font-weight: 700; color: #111; margin-bottom: calc(var(--s3u) * 3.6); }
+#stage3-nav-sheet.s3x .s3-km svg { width: calc(var(--s3u) * 1.8); height: calc(var(--s3u) * 1.8); }
+#stage3-nav-sheet.s3x .s3-card { background: #fff; border-radius: calc(var(--s3u) * 2.8); padding: calc(var(--s3u) * 2) calc(var(--s3u) * 2.1) 0; }
+#stage3-nav-sheet.s3x .s3-pill { display: inline-flex; align-items: center; gap: calc(var(--s3u) * 0.7); height: calc(var(--s3u) * 3.8); padding: calc(var(--s3u) * 0) calc(var(--s3u) * 1.3) calc(var(--s3u) * 0) calc(var(--s3u) * 0.6); background: #e4f7ee; color: #0b9b62; border-radius: 999px; font-size: calc(var(--s3u) * 1.8); line-height: calc(var(--s3u) * 2.4); font-weight: 700; }
+#stage3-nav-sheet.s3x .s3-pill svg { width: calc(var(--s3u) * 2.4); height: calc(var(--s3u) * 2.4); color: #12a566; }
+#stage3-nav-sheet.s3x .s3-addr { font-size: calc(var(--s3u) * 2.4); line-height: calc(var(--s3u) * 3); font-weight: 700; color: #111; margin-top: calc(var(--s3u) * 1.7); letter-spacing: -.01em; }
+#stage3-nav-sheet.s3x .s3-eta { font-size: calc(var(--s3u) * 1.8); line-height: calc(var(--s3u) * 2.4); color: #17181c; margin-top: calc(var(--s3u) * 2); }
+#stage3-nav-sheet.s3x .s3-divider { height: 1px; background: #e6e7ea; margin-top: calc(var(--s3u) * 2.1); }
+#stage3-nav-sheet.s3x .s3-toggle { display: flex; align-items: center; justify-content: space-between; padding: calc(var(--s3u) * 1.7) calc(var(--s3u) * 0) calc(var(--s3u) * 1.5); font-size: calc(var(--s3u) * 1.8); color: #85888f; cursor: pointer; user-select: none; -webkit-tap-highlight-color: transparent; }
+#stage3-nav-sheet.s3x .s3-toggle span { line-height: calc(var(--s3u) * 3.4); }
+#stage3-nav-sheet.s3x .s3-chev { width: calc(var(--s3u) * 2.4); height: calc(var(--s3u) * 2.4); color: #8d9097; transition: transform .3s ease; }
+#stage3-nav-sheet.s3x .s3-card.open .s3-chev { transform: rotate(180deg); }
+#stage3-nav-sheet.s3x .s3-details { max-height: 0; opacity: 0; overflow: hidden; transition: max-height .4s ease, opacity .3s ease; }
+#stage3-nav-sheet.s3x .s3-card.open .s3-details { max-height: calc(var(--s3u) * 30); opacity: 1; }
+#stage3-nav-sheet.s3x .s3-d-title { font-size: calc(var(--s3u) * 2); line-height: calc(var(--s3u) * 2.8); font-weight: 700; color: #111; margin-top: calc(var(--s3u) * 0.9); }
+#stage3-nav-sheet.s3x .s3-d-place { font-size: calc(var(--s3u) * 1.7); line-height: calc(var(--s3u) * 2.4); color: #85888f; margin-top: calc(var(--s3u) * 0.6); }
+#stage3-nav-sheet.s3x .s3-d-row { display: flex; align-items: center; font-size: calc(var(--s3u) * 1.9); line-height: calc(var(--s3u) * 2.8); color: #17181c; margin-top: calc(var(--s3u) * 0.2); min-height: calc(var(--s3u) * 2.8); }
+#stage3-nav-sheet.s3x .s3-d-row > svg:first-child { width: calc(var(--s3u) * 2.4); height: calc(var(--s3u) * 2.4); margin: calc(var(--s3u) * 0) calc(var(--s3u) * 0.6) calc(var(--s3u) * 0) calc(var(--s3u) * 0.6); }
+#stage3-nav-sheet.s3x .s3-d-first { margin-top: calc(var(--s3u) * 1.7); }
+#stage3-nav-sheet.s3x .s3-details::after { content: ''; display: block; height: calc(var(--s3u) * 3.8); }
+#stage3-nav-sheet.s3x .s3-info { width: calc(var(--s3u) * 1.8); height: calc(var(--s3u) * 1.8); margin-left: calc(var(--s3u) * 0.6); }
+
+/* Modo oscuro */
+html.dark #stage3-nav-sheet.s3x.stage3-sheet-expanded { background: #1e2128; color: #fff; }
+html.dark #stage3-nav-sheet.s3x .s3-head { background: #2a2e37; }
+html.dark #stage3-nav-sheet.s3x .stage3-expand-handle { background: #5d6472; }
+html.dark #stage3-nav-sheet.s3x .s3-title, html.dark #stage3-nav-sheet.s3x .s3-stat-num, html.dark #stage3-nav-sheet.s3x .s3-addr, html.dark #stage3-nav-sheet.s3x .s3-d-title, html.dark #stage3-nav-sheet.s3x .s3-km { color: #fff; }
+html.dark #stage3-nav-sheet.s3x .s3-eta, html.dark #stage3-nav-sheet.s3x .s3-d-row { color: #e5e7eb; }
+html.dark #stage3-nav-sheet.s3x .s3-sub, html.dark #stage3-nav-sheet.s3x .s3-stat-lbl, html.dark #stage3-nav-sheet.s3x .s3-toggle, html.dark #stage3-nav-sheet.s3x .s3-d-place { color: #a0a4ad; }
+html.dark #stage3-nav-sheet.s3x .s3-stats { background: #363b46; }
+html.dark #stage3-nav-sheet.s3x .s3-stat-sep { background: #454b58; }
+html.dark #stage3-nav-sheet.s3x .s3-banner, html.dark #stage3-nav-sheet.s3x .s3-pill { background: #0d281e; color: #4ade80; }
+html.dark #stage3-nav-sheet.s3x .s3-chev-r { color: #4ade80; }
+html.dark #stage3-nav-sheet.s3x .s3-body { background: #1e2128; }
+html.dark #stage3-nav-sheet.s3x .s3-card { background: #2a2e37; }
+html.dark #stage3-nav-sheet.s3x .s3-divider { background: #363b46; }
+</style>
 </head>
 <body class="bg-gray-100 dark:bg-[#1e2128] text-gray-900 dark:text-white flex justify-center items-center h-screen w-screen p-0 m-0 overflow-hidden transition-colors duration-300">
 
@@ -2013,96 +2080,75 @@ linear-gradient(var(--gv-pink),var(--gv-pink)) 100% 100%/16px 2px no-repeat,line
     <!-- ========================================== -->
     <div id="stage-3" class="w-full h-screen hidden stage-transition relative overflow-hidden">
         <div id="map-stage3" class="real-map-container"></div>
-        <div class="absolute top-12 left-4 z-[1000]">
+        <div class="absolute z-[1000] s3-close-wrap">
             <button id="btn-close-stage3" class="w-[42px] h-[42px] bg-white/90 dark:bg-[#1e293b]/90 backdrop-blur-md text-gray-900 dark:text-white rounded-[14px] flex items-center justify-center shadow-md transition active:scale-95 border border-gray-200 dark:border-slate-700/50">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
             </button>
         </div>
         
-        <div id="stage3-nav-sheet" class="absolute bottom-0 left-0 w-full bg-white dark:bg-[#2a2e37] rounded-t-[32px] shadow-[0_-6px_25px_rgba(0,0,0,0.15)] dark:shadow-[0_-6px_25px_rgba(0,0,0,0.6)] px-5 pb-8 pt-3 z-[500] flex flex-col">
-            <div id="stage3-expand-handle" class="stage3-expand-handle"></div>
+        <div id="stage3-nav-sheet" class="absolute bottom-0 left-0 w-full z-[500] s3x stage3-sheet-expanded">
+            <div class="s3-head">
+                <div id="stage3-expand-handle" class="stage3-expand-handle"></div>
+                <h2 class="s3-title" contenteditable="false" data-editable="true">Estadísticas de entrega</h2>
+                <p class="s3-sub"><span id="stage3-completed-count" contenteditable="false" data-editable="true">3</span> pedidos completados</p>
 
-            <div id="stage3-summary-content">
-                <div class="w-full text-center mb-4 mt-1">
-                    <h2 class="text-[22px] text-gray-900 dark:text-white font-black tracking-tight mb-1" contenteditable="false" data-editable="true">Estadísticas de entrega</h2>
-                    <p class="text-gray-500 dark:text-[#a0a0a0] text-[15px] font-medium" contenteditable="false" data-editable="true"><span id="stage3-completed-count" class="font-bold">7</span> pedidos completados</p>
-                </div>
-                <div class="w-full bg-[#f5f6f8] dark:bg-[#363b46] rounded-2xl p-4 mb-4 grid grid-cols-2 divide-x divide-gray-300 dark:divide-[#454b58]">
-                    <div class="flex flex-col items-center justify-center pr-2">
-                        <span id="stage3-orders-count-summary" class="text-gray-900 dark:text-white font-black text-4xl mb-1" contenteditable="false" data-editable="true">3</span>
-                        <span class="text-gray-500 dark:text-[#a0a0a0] text-[12px] font-bold uppercase tracking-wider" contenteditable="false" data-editable="true">Pedido(s) en curso</span>
+                <div class="s3-stats">
+                    <div class="s3-stat">
+                        <span id="stage3-orders-count-summary" class="s3-stat-num" contenteditable="false" data-editable="true">1</span>
+                        <span class="s3-stat-lbl" contenteditable="false" data-editable="true">Pedido(s) en curso</span>
                     </div>
-                    <div class="flex flex-col items-center justify-center pl-2">
-                        <span id="stage3-time-count-summary" class="text-gray-900 dark:text-white font-black text-4xl mb-1" contenteditable="false" data-editable="true">36</span>
-                        <span class="text-gray-500 dark:text-[#a0a0a0] text-[12px] font-bold uppercase tracking-wider" contenteditable="false" data-editable="true">min restantes</span>
+                    <div class="s3-stat-sep"></div>
+                    <div class="s3-stat">
+                        <span id="stage3-time-count-summary" class="s3-stat-num" contenteditable="false" data-editable="true">62</span>
+                        <span class="s3-stat-lbl" contenteditable="false" data-editable="true">min restantes</span>
                     </div>
                 </div>
-                <div id="stage3-details-banner" class="w-full bg-emerald-50 dark:bg-[#0d281e] border border-emerald-200 dark:border-[#14532d] rounded-xl px-4 py-3.5 flex items-center justify-between cursor-pointer transition active:scale-[0.98]">
-                    <span class="text-emerald-700 dark:text-[#4ade80] font-bold text-[14.5px] truncate pr-2">
-                        Ver detalles en <span id="stage3-restaurant-name-summary" contenteditable="false" data-editable="true">Little Caesars Pizza (Restrepo)</span>
+
+                <div id="stage3-details-banner" class="s3-banner">
+                    <span class="s3-banner-txt">Ver detalles de recolección en <span id="stage3-restaurant-name-summary" contenteditable="false" data-editable="true">Frisby (Restrepo - H50)</span></span>
+                    <span class="s3-banner-ico">
+                        <svg class="s3-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><path d="M7 12.5l3.4 3.4L17 9.2" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <svg class="s3-chev-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>
                     </span>
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <div class="w-5 h-5 rounded-full bg-[#16a34a] text-white flex items-center justify-center text-[11px]"><i class="fa-solid fa-check"></i></div>
-                        <i class="fa-solid fa-chevron-right text-emerald-600 dark:text-[#4ade80] text-[12px]"></i>
-                    </div>
                 </div>
+                <span id="stage3-restaurant-name" hidden></span>
+                <span id="stage3-orders-count" hidden>1</span>
+                <span id="stage3-time-count" hidden>62</span>
             </div>
 
-            <div id="stage3-expanded-content" class="stage3-details-content flex-1 overflow-y-auto hide-scrollbar pb-10 relative">
-                <div class="shrink-0 mb-4 px-1">
-                    <h2 class="text-[22px] font-black text-gray-900 dark:text-white mb-0.5 tracking-tight" contenteditable="false" data-editable="true">Estadísticas de entrega</h2>
-                    <p class="text-[15px] text-gray-600 dark:text-[#a0a0a0]" contenteditable="false" data-editable="true">
-                        <span class="font-bold text-gray-900 dark:text-white" id="stage3-orders-count">2</span> Pedido(s) en curso, <span class="font-bold text-gray-900 dark:text-white" id="stage3-time-count">20</span> min restantes
-                    </p>
+            <div class="s3-body">
+                <div class="s3-km">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16"/><path d="m6 14 6 6 6-6"/></svg>
+                    <span contenteditable="false" data-editable="true">4 km</span>
                 </div>
 
-                <div class="bg-white dark:bg-[#2a2e37] rounded-[20px] p-5 shadow-sm mb-2 relative z-10 border border-gray-100 dark:border-[#363b46]">
-                    <div class="flex items-start gap-3.5 mb-4 mt-1">
-                        <div class="w-[30px] h-[30px] rounded-full bg-[#ff5a00] text-white flex items-center justify-center shrink-0 mt-1 shadow-md text-[13px]">
-                            <i class="fa-solid fa-store"></i>
+                <div class="s3-card" id="s3-card-1">
+                    <div class="s3-pill">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="currentColor"/><circle cx="12" cy="9.3" r="3.1" fill="#fff"/><path d="M5.9 19.2c.6-3.3 3.1-5 6.1-5s5.5 1.7 6.1 5c-1.7 1.6-3.8 2.5-6.1 2.5s-4.4-.9-6.1-2.5z" fill="#fff"/></svg>
+                        <span contenteditable="false" data-editable="true">Entregar 1 pedidos</span>
+                    </div>
+                    <div class="s3-addr" contenteditable="false" data-editable="true">Cra. 5, # 5-98</div>
+                    <div class="s3-eta" contenteditable="false" data-editable="true">Llegar antes de la(s) 15:47</div>
+
+                    <div class="s3-divider"></div>
+
+                    <div class="s3-toggle" role="button" tabindex="0" aria-expanded="false">
+                        <span>Detalles del pedido</span>
+                        <svg class="s3-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    </div>
+
+                    <div class="s3-details">
+                        <div class="s3-d-title" id="s3-order-title" contenteditable="false" data-editable="true">#32 Usuario6337</div>
+                        <div class="s3-d-place" id="s3-order-place" contenteditable="false" data-editable="true">conjunto multifamiliar del rincon</div>
+                        <div class="s3-d-row s3-d-first">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="6.2" r="3"/><path d="M2.8 14.6h3.6l2.7 1.9h4.1a1.5 1.5 0 0 1 0 3H9.6"/><path d="m13.2 19.5 5.6-2.1c1.2-.5 2-1.9.9-2.8-.7-.6-1.6-.5-2.4 0l-2.9 1.9"/><path d="M2.8 13.4v7.2"/></svg>
+                            <span contenteditable="false" data-editable="true">Encontrarse en la puerta</span>
                         </div>
-                        <div class="flex-1">
-                            <div class="text-[18px] font-bold text-gray-900 dark:text-white leading-tight" contenteditable="false" data-editable="true" id="stage3-restaurant-name">Little Caesars Pizza (Restrepo)</div>
-                            <div class="text-[14.5px] text-gray-500 dark:text-[#a0a0a0] mt-1" contenteditable="false" data-editable="true">Carrera 27 #1G-51 Bogotá</div>
-                            <div class="text-[14.5px] text-gray-800 dark:text-[#d0d0d0] mt-3.5 font-medium" contenteditable="false" data-editable="true">Llegar antes de la(s) 20:31</div>
+                        <div class="s3-d-row">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="3.4"/><path d="M14.4 9.2c-.4-.9-1.3-1.4-2.4-1.4-1.4 0-2.4.7-2.4 1.8 0 2.5 5 1 5 3.6 0 1.1-1.1 1.9-2.6 1.9-1.2 0-2.2-.5-2.6-1.5M12 6.6v1.2M12 15.2v1.2"/></svg>
+                            <span>Recibe <span id="s3-cash-amount" contenteditable="false" data-editable="true">$107.084</span> del usuario</span>
+                            <svg class="s3-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9.2"/><path d="M12 11v5.2"/><circle cx="12" cy="7.8" r=".6" fill="currentColor"/></svg>
                         </div>
-                    </div>
-                    <div class="h-[1px] w-full bg-gray-100 dark:bg-[#363b46] my-3.5"></div>
-                    <div class="flex items-center justify-between cursor-pointer group">
-                        <span class="text-[14.5px] text-gray-500 group-hover:text-gray-700 dark:text-[#a0a0a0] font-medium transition-colors" contenteditable="false" data-editable="true">Detalles del pedido</span>
-                        <i class="fa-solid fa-chevron-down text-gray-400 text-[14px]"></i>
-                    </div>
-                </div>
-
-                <div class="flex justify-center items-center py-2 text-gray-900 dark:text-white font-bold text-[14px] tracking-wide" contenteditable="false" data-editable="true">
-                    <i class="fa-solid fa-arrow-down mr-2 text-[12px]"></i> 1 km
-                </div>
-
-                <div class="bg-white dark:bg-[#2a2e37] rounded-[20px] p-5 shadow-sm mb-2 relative z-10 border border-gray-100 dark:border-[#363b46]">
-                    <div class="mb-4 inline-flex items-center gap-1.5 bg-[#e0f7ea] dark:bg-[#064e3b] text-[#059669] dark:text-[#34d399] px-3 py-1.5 rounded-full text-[13px] font-bold">
-                        <i class="fa-solid fa-circle-user text-[15px]"></i> <span contenteditable="false" data-editable="true">Entregar 1 pedidos</span>
-                    </div>
-                    <div class="text-[19px] font-black text-gray-900 dark:text-white mb-4 tracking-tight" contenteditable="false" data-editable="true">Cl. **** Sur, ****_****</div>
-                    <div class="h-[1px] w-full bg-gray-100 dark:bg-[#363b46] my-3.5"></div>
-                    <div class="flex items-center justify-between cursor-pointer group">
-                        <span class="text-[14.5px] text-gray-500 group-hover:text-gray-700 dark:text-[#a0a0a0] font-medium transition-colors" contenteditable="false" data-editable="true">Detalles del pedido</span>
-                        <i class="fa-solid fa-chevron-down text-gray-400 text-[14px]"></i>
-                    </div>
-                </div>
-
-                <div class="flex justify-center items-center py-2 text-gray-900 dark:text-white font-bold text-[14px] tracking-wide" contenteditable="false" data-editable="true">
-                    <i class="fa-solid fa-arrow-down mr-2 text-[12px]"></i> 1 km
-                </div>
-
-                <div class="bg-white dark:bg-[#2a2e37] rounded-[20px] p-5 shadow-sm mb-4 relative z-10 border border-gray-100 dark:border-[#363b46]">
-                    <div class="mb-4 inline-flex items-center gap-1.5 bg-[#e0f7ea] dark:bg-[#064e3b] text-[#059669] dark:text-[#34d399] px-3 py-1.5 rounded-full text-[13px] font-bold">
-                        <i class="fa-solid fa-circle-user text-[15px]"></i> <span contenteditable="false" data-editable="true">Entregar 1 pedidos</span>
-                    </div>
-                    <div class="text-[19px] font-black text-gray-900 dark:text-white mb-4 tracking-tight" contenteditable="false" data-editable="true">Cl **** Sur, ****</div>
-                    <div class="h-[1px] w-full bg-gray-100 dark:bg-[#363b46] my-3.5"></div>
-                    <div class="flex items-center justify-between cursor-pointer group">
-                        <span class="text-[14.5px] text-gray-500 group-hover:text-gray-700 dark:text-[#a0a0a0] font-medium transition-colors" contenteditable="false" data-editable="true">Detalles del pedido</span>
-                        <i class="fa-solid fa-chevron-down text-gray-400 text-[14px]"></i>
                     </div>
                 </div>
             </div>
@@ -2468,9 +2514,10 @@ linear-gradient(var(--gv-pink),var(--gv-pink)) 100% 100%/16px 2px no-repeat,line
         let stage3SheetStartedOnHandle = false;
 
         function setStage3SheetExpanded(expanded) {
+            // La hoja de Estadísticas es fija (diseño de referencia): siempre abierta.
             if (!stage3NavSheet) return;
-            stage3NavSheet.classList.toggle('stage3-sheet-expanded', expanded);
-            stage3NavSheet.dataset.expanded = expanded ? 'true' : 'false';
+            stage3NavSheet.classList.add('stage3-sheet-expanded');
+            stage3NavSheet.dataset.expanded = 'true';
         }
 
         function startStage3SheetDrag(e) {
@@ -4242,6 +4289,36 @@ linear-gradient(var(--gv-pink),var(--gv-pink)) 100% 100%/16px 2px no-repeat,line
     })();
     </script>
 
+
+<script>
+(function () {
+    const s3 = document.getElementById('stage-3');
+    if (!s3) return;
+
+    // Acordeón "Detalles del pedido"
+    document.querySelectorAll('#stage-3 .s3-toggle').forEach(function (tg) {
+        function toggle() {
+            const card = tg.closest('.s3-card');
+            const open = !card.classList.contains('open');
+            card.classList.toggle('open', open);
+            tg.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+        tg.addEventListener('click', toggle);
+        tg.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+    });
+
+    // Los datos del pedido se toman de la Etapa 2 cada vez que se abre Estadísticas
+    const links = [['s3-order-title', 'stage2-order-title'], ['s3-order-place', 'stage2-customer-place'], ['s3-cash-amount', 'stage2-cash-amount']];
+    function syncFromStage2() {
+        links.forEach(function (p) {
+            const to = document.getElementById(p[0]), from = document.getElementById(p[1]);
+            if (to && from && from.innerText.trim()) to.innerText = from.innerText.trim();
+        });
+    }
+    new MutationObserver(function () { if (!s3.classList.contains('hidden')) syncFromStage2(); })
+        .observe(s3, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
 </body>
 </html></textarea>
 
