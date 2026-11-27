@@ -1126,6 +1126,35 @@ linear-gradient(var(--gv-pink),var(--gv-pink)) 100% 100%/16px 2px no-repeat,line
             #stage3-nav-sheet.stage3-sheet-expanded { height: 88vh; }
         }
 
+
+        /* ===== ETAPA 2 · panel subido: pie con Completar + barra de navegación ===== */
+        #stage2-nav-sheet.stage2-sheet-expanded { border-top-left-radius: 28px; border-top-right-radius: 28px; padding-bottom: 150px; }
+        #stage2-nav-sheet.stage2-sheet-expanded .stage2-contact-button { width: 44px; height: 44px; border-radius: 15px; }
+        #stage2-nav-sheet.stage2-sheet-expanded .stage2-detail-card { padding: 33px 15px 19px; border-radius: 24px; }
+        #stage2-nav-sheet.stage2-sheet-expanded #stage2-customer-place { margin-top: 25px !important; }
+        #stage2-nav-sheet.stage2-sheet-expanded .stage2-cash-row { font-size: 16px !important; margin-top: 14px !important; }
+        #stage2-nav-sheet.stage2-sheet-expanded .stage2-meet-row { font-size: 16px !important; }
+        #stage2-nav-sheet.stage2-sheet-expanded .stage2-meet-row svg { width: 22px; height: 22px; }
+        #stage2-nav-sheet.stage2-sheet-expanded .stage2-cash-icon { width: 20px; height: 20px; font-size: 12px; border-radius: 5px; }
+        #stage2-nav-sheet.stage2-sheet-expanded .stage2-main-btn { margin-top: 26px; }
+        #stage2-nav-sheet.stage2-sheet-expanded .stage2-help-card { height: 63px; }
+        .stage2-footer { display: none; position: absolute; left: 0; right: 0; bottom: 0; z-index: 650; background: #fff; padding: 12px 17px 64px; }
+        html.dark .stage2-footer { background: #2a2e37; }
+        #stage-2.s2-up .stage2-footer { display: block; }
+        .stage2-complete-bar { display: flex; align-items: center; gap: 12px; }
+        .stage2-filter-btn { width: 56px; height: 59px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #111; background: transparent; border: 0; padding: 0; }
+        html.dark .stage2-filter-btn { color: #fff; }
+        .stage2-complete-btn { position: relative; flex: 1; height: 59px; border-radius: 20px; display: flex; align-items: center; justify-content: center; font-size: 21px; font-weight: 800; border: 0; background: #f2f2f5; color: #cbcbd1; padding-left: 28px; transition: background .25s, color .25s; }
+        .stage2-complete-ico { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); }
+        html.dark .stage2-complete-btn { background: #363b46; color: #6b7280; }
+        .stage2-complete-btn:not(:disabled) { background: #ff5a00; color: #fff; }
+        .stage2-sysnav { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; background: #f1f1f1; color: #c6c6c6; }
+        html.dark .stage2-sysnav { background: #1b1b1d; color: #5d6472; }
+        .stage2-sysnav svg { position: absolute; top: 50%; transform: translate(-50%, -50%); }
+        .stage2-collapse-btn { position: absolute; top: 37px; left: 17px; width: 50px; height: 50px; border-radius: 14px; background: #fff; color: #111; border: 0; padding: 0; display: none; align-items: center; justify-content: center; z-index: 1100; box-shadow: 0 2px 10px rgba(0,0,0,.18); }
+        html.dark .stage2-collapse-btn { background: #2a2e37; color: #fff; }
+        #stage-2.s2-up .stage2-collapse-btn { display: flex; }
+
         .hide-scrollbar::-webkit-scrollbar { display: none; }
 
         input[type=number]::-webkit-inner-spin-button, 
@@ -2082,6 +2111,11 @@ html.dark #shared-top-badge .balance-amount { color: #fff; }
                         <span class="ml-auto rounded-full border-[1.6px] border-gray-800 dark:border-gray-200 flex items-center justify-center font-bold shrink-0" style="width:16px;height:16px;font-size:10px;line-height:1">i</span>
                     </div>
 
+                    <div class="stage2-meet-row flex items-center text-gray-900 dark:text-white" style="margin-top:12px;gap:12px;font-size:15px;line-height:20px">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0"><circle cx="12" cy="6.2" r="3"/><path d="M2.8 14.6h3.6l2.7 1.9h4.1a1.5 1.5 0 0 1 0 3H9.6"/><path d="m13.2 19.5 5.6-2.1c1.2-.5 2-1.9.9-2.8-.7-.6-1.6-.5-2.4 0l-2.9 1.9"/><path d="M2.8 13.4v7.2"/></svg>
+                        <span contenteditable="false" data-editable="true" style="font-weight:400">Encontrarse en la puerta</span>
+                    </div>
+
                     <button id="stage2-cash-received" class="stage2-main-btn bg-[#ff5a00]">
                         Efectivo recibido
                     </button>
@@ -2103,6 +2137,26 @@ html.dark #shared-top-badge .balance-amount { color: #fff; }
                 </div>
             </div>
         </div>
+
+        <div id="stage2-footer" class="stage2-footer">
+            <div class="stage2-complete-bar">
+                <button type="button" class="stage2-filter-btn" aria-label="Opciones">
+                    <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 8h10M19 8h2M3 16h2M11 16h10"/><circle cx="16" cy="8" r="2.6"/><circle cx="8" cy="16" r="2.6"/></svg>
+                </button>
+                <button type="button" id="stage2-complete-btn" class="stage2-complete-btn" disabled>
+                    <svg class="stage2-complete-ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 6 6 6-6 6"/><path d="m12 6 6 6-6 6"/></svg>
+                    <span>Completar</span>
+                </button>
+            </div>
+            <div class="stage2-sysnav" aria-hidden="true">
+                <svg style="left:22%" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 5v14M12 5v14M17 5v14"/></svg>
+                <svg style="left:50%" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4.5" y="4.5" width="15" height="15" rx="4.5"/></svg>
+                <svg style="left:78.5%" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg>
+            </div>
+        </div>
+        <button id="stage2-collapse-btn" class="stage2-collapse-btn" aria-label="Bajar panel">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
     </div>
 
     <!-- ========================================== -->
@@ -4397,6 +4451,38 @@ html.dark #shared-top-badge .balance-amount { color: #fff; }
     const mo = new MutationObserver(update);
     [s2, n2, n3].forEach(function (el) { mo.observe(el, { attributes: true, attributeFilter: ['class'] }); });
     update();
+})();
+</script>
+<script>
+(function () {
+    // Efectivo a recibir: valor aleatorio y SIEMPRE igual en el panel de efectivo y en Estadísticas
+    const s2 = document.getElementById('stage-2'), s3 = document.getElementById('stage-3');
+    const a2 = document.getElementById('stage2-cash-amount'), a3 = document.getElementById('s3-cash-amount');
+    const n2 = document.getElementById('stage2-nav-sheet');
+    if (!s2 || !s3 || !a2 || !a3) return;
+    function fmt(n) { return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+    function rnd() { return Math.round((Math.floor(Math.random() * (180000 - 12000 + 1)) + 12000) / 10) * 10; }
+    let editedByHand = false;
+    a2.addEventListener('input', function () { editedByHand = true; a3.textContent = a2.textContent.trim(); });
+    function sync() { const t = a2.textContent.trim(); if (t && a3.textContent.trim() !== t) a3.textContent = t; }
+    function newCash() { if (!editedByHand) a2.textContent = fmt(rnd()); sync(); }
+    newCash();
+    const start = document.getElementById('btn-start-delivery');
+    if (start) start.addEventListener('click', newCash);
+    new MutationObserver(sync).observe(s3, { attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(sync).observe(a2, { childList: true, characterData: true, subtree: true });
+
+    const col = document.getElementById('stage2-collapse-btn');
+    const cash = document.getElementById('stage2-cash-received');
+    const comp = document.getElementById('stage2-complete-btn');
+    function upd() { s2.classList.toggle('s2-up', n2.classList.contains('stage2-sheet-expanded')); }
+    if (n2) new MutationObserver(upd).observe(n2, { attributes: true, attributeFilter: ['class'] });
+    if (col) col.addEventListener('click', function (e) {
+        e.stopPropagation();
+        n2.classList.remove('stage2-sheet-expanded'); n2.dataset.expanded = 'false';
+    });
+    if (cash && comp) cash.addEventListener('click', function () { comp.disabled = false; });
+    upd();
 })();
 </script>
 </body>
