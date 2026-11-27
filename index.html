@@ -1286,7 +1286,9 @@ linear-gradient(var(--gv-pink),var(--gv-pink)) 100% 100%/16px 2px no-repeat,line
 #stage-3 #btn-close-stage3 svg { width: calc(var(--s3u) * 3.2); height: calc(var(--s3u) * 3.2); stroke-width: 2; }
 html.dark #stage-3 #btn-close-stage3 { background: #2a2e37 !important; color: #fff !important; }
 
-#stage3-nav-sheet.s3x.stage3-sheet-expanded { font-family: 'Figtree','Outfit',sans-serif; font-size: var(--s3u); height: 88vh; max-height: none; padding: 0; display: flex; flex-direction: column; background: #f2f3f5; color: #17181c; border-radius: calc(var(--s3u) * 4) calc(var(--s3u) * 4) 0 0; overflow: hidden; touch-action: auto; transition: none; box-shadow: 0 -6px 25px rgba(0,0,0,.15); }
+#stage3-nav-sheet.s3x { font-family: 'Figtree','Outfit',sans-serif; font-size: var(--s3u); height: 88vh; max-height: none; padding: 0; display: flex; flex-direction: column; background: #f2f3f5; color: #17181c; border-radius: calc(var(--s3u) * 4) calc(var(--s3u) * 4) 0 0; overflow: hidden; touch-action: auto; transition: height .35s cubic-bezier(.16,1,.3,1); box-shadow: 0 -6px 25px rgba(0,0,0,.15); }
+#stage3-nav-sheet.s3x.stage3-sheet-expanded { height: 88vh; }
+#stage3-nav-sheet.s3x:not(.stage3-sheet-expanded) { height: calc(var(--s3u) * 33.4); }
 #stage3-nav-sheet.s3x * { font-family: inherit; box-sizing: border-box; }
 #stage3-nav-sheet.s3x h2, #stage3-nav-sheet.s3x p, #stage3-nav-sheet.s3x div, #stage3-nav-sheet.s3x span { margin: 0; }
 #stage3-nav-sheet.s3x svg { display: block; overflow: visible; flex-shrink: 0; }
@@ -1329,7 +1331,7 @@ html.dark #stage-3 #btn-close-stage3 { background: #2a2e37 !important; color: #f
 #stage3-nav-sheet.s3x .s3-info { width: calc(var(--s3u) * 1.8); height: calc(var(--s3u) * 1.8); margin-left: calc(var(--s3u) * 0.6); }
 
 /* Modo oscuro */
-html.dark #stage3-nav-sheet.s3x.stage3-sheet-expanded { background: #1e2128; color: #fff; }
+html.dark #stage3-nav-sheet.s3x { background: #1e2128; color: #fff; }
 html.dark #stage3-nav-sheet.s3x .s3-head { background: #2a2e37; }
 html.dark #stage3-nav-sheet.s3x .stage3-expand-handle { background: #5d6472; }
 html.dark #stage3-nav-sheet.s3x .s3-title, html.dark #stage3-nav-sheet.s3x .s3-stat-num, html.dark #stage3-nav-sheet.s3x .s3-addr, html.dark #stage3-nav-sheet.s3x .s3-d-title, html.dark #stage3-nav-sheet.s3x .s3-km { color: #fff; }
@@ -1342,6 +1344,34 @@ html.dark #stage3-nav-sheet.s3x .s3-chev-r { color: #4ade80; }
 html.dark #stage3-nav-sheet.s3x .s3-body { background: #1e2128; }
 html.dark #stage3-nav-sheet.s3x .s3-card { background: #2a2e37; }
 html.dark #stage3-nav-sheet.s3x .s3-divider { background: #363b46; }
+</style>
+<style>
+/* ===== BALANCE (Etapas 2 y 3): igual a la referencia =====
+   Medidas de la captura (540px de ancho) escaladas al ancho del móvil. */
+#shared-top-badge { --bu: calc(min(100vw, 540px) / 540); top: calc(var(--bu) * 47) !important; }
+#shared-top-badge .balance-card {
+    width: calc(var(--bu) * 173);
+    padding: calc(var(--bu) * 16.5) 0;
+    border-radius: calc(var(--bu) * 26);
+    border: 0;
+    box-shadow: 0 calc(var(--bu) * 3) calc(var(--bu) * 14) rgba(0,0,0,.16);
+}
+#shared-top-badge .balance-amount {
+    font-family: 'Figtree','Outfit',sans-serif;
+    font-weight: 800;
+    font-size: calc(var(--bu) * 27);
+    line-height: calc(var(--bu) * 30);
+    letter-spacing: 0;
+    color: #000;
+}
+#shared-top-badge .balance-card.open { width: min(74vw, 270px); border-radius: 22px; padding: 14px 16px 12px; }
+#shared-top-badge .balance-card.open .balance-amount { font-size: 30px; line-height: 1.15; }
+html.dark #shared-top-badge .balance-amount { color: #fff; }
+</style>
+<style>
+/* El balance se oculta al subir cualquier panel y reaparece al bajarlo */
+#shared-top-badge { transition: opacity .35s ease, transform .35s ease !important; }
+#shared-top-badge.bal-away { opacity: 0 !important; pointer-events: none !important; --tw-translate-y: -1rem; }
 </style>
 </head>
 <body class="bg-gray-100 dark:bg-[#1e2128] text-gray-900 dark:text-white flex justify-center items-center h-screen w-screen p-0 m-0 overflow-hidden transition-colors duration-300">
@@ -2086,7 +2116,7 @@ html.dark #stage3-nav-sheet.s3x .s3-divider { background: #363b46; }
             </button>
         </div>
         
-        <div id="stage3-nav-sheet" class="absolute bottom-0 left-0 w-full z-[500] s3x stage3-sheet-expanded">
+        <div id="stage3-nav-sheet" class="absolute bottom-0 left-0 w-full z-[500] s3x stage3-sheet-expanded" data-expanded="true">
             <div class="s3-head">
                 <div id="stage3-expand-handle" class="stage3-expand-handle"></div>
                 <h2 class="s3-title" contenteditable="false" data-editable="true">Estadísticas de entrega</h2>
@@ -2514,10 +2544,9 @@ html.dark #stage3-nav-sheet.s3x .s3-divider { background: #363b46; }
         let stage3SheetStartedOnHandle = false;
 
         function setStage3SheetExpanded(expanded) {
-            // La hoja de Estadísticas es fija (diseño de referencia): siempre abierta.
             if (!stage3NavSheet) return;
-            stage3NavSheet.classList.add('stage3-sheet-expanded');
-            stage3NavSheet.dataset.expanded = 'true';
+            stage3NavSheet.classList.toggle('stage3-sheet-expanded', expanded);
+            stage3NavSheet.dataset.expanded = expanded ? 'true' : 'false';
         }
 
         function startStage3SheetDrag(e) {
@@ -4317,6 +4346,57 @@ html.dark #stage3-nav-sheet.s3x .s3-divider { background: #363b46; }
     }
     new MutationObserver(function () { if (!s3.classList.contains('hidden')) syncFromStage2(); })
         .observe(s3, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+<script>
+(function () {
+    // Balance con valor aleatorio: nuevo cada vez que se abre la app y cada vez que aparece el balance
+    const badge = document.getElementById('shared-top-badge');
+    const val = document.getElementById('balance-amount-value');
+    if (!badge || !val) return;
+    function fmt(n) { return '$' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); }
+    let editedByHand = false;                                           // si se escribe un valor a mano, se respeta
+    val.addEventListener('input', function () { editedByHand = true; });
+    function randomBalance() {
+        if (editedByHand) return;
+        val.textContent = fmt(Math.floor(Math.random() * (99999 - 30000 + 1)) + 30000);
+    }
+    randomBalance();
+    let wasHidden = badge.classList.contains('opacity-0');
+    new MutationObserver(function () {
+        const hidden = badge.classList.contains('opacity-0');
+        if (wasHidden && !hidden) randomBalance();
+        wasHidden = hidden;
+    }).observe(badge, { attributes: true, attributeFilter: ['class'] });
+})();
+</script>
+<script>
+(function () {
+    // Balance: desaparece cuando se sube un panel (efectivo recibido / estadísticas) y vuelve al bajarlo
+    const badge = document.getElementById('shared-top-badge');
+    const s2 = document.getElementById('stage-2'), s3 = document.getElementById('stage-3');
+    const n2 = document.getElementById('stage2-nav-sheet'), n3 = document.getElementById('stage3-nav-sheet');
+    if (!badge || !s2 || !s3 || !n2 || !n3) return;
+
+    function update() {
+        let up = false;
+        if (!s3.classList.contains('hidden')) up = n3.classList.contains('stage3-sheet-expanded');
+        else if (!s2.classList.contains('hidden')) up = n2.classList.contains('stage2-sheet-expanded');
+        badge.classList.toggle('bal-away', up);
+    }
+
+    // Estadísticas siempre se abre arriba (como la referencia)
+    let s3WasHidden = s3.classList.contains('hidden');
+    new MutationObserver(function () {
+        const hidden = s3.classList.contains('hidden');
+        if (s3WasHidden && !hidden) { n3.classList.add('stage3-sheet-expanded'); n3.dataset.expanded = 'true'; }
+        s3WasHidden = hidden;
+        update();
+    }).observe(s3, { attributes: true, attributeFilter: ['class'] });
+
+    const mo = new MutationObserver(update);
+    [s2, n2, n3].forEach(function (el) { mo.observe(el, { attributes: true, attributeFilter: ['class'] }); });
+    update();
 })();
 </script>
 </body>
