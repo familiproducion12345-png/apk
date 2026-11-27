@@ -76,6 +76,12 @@ body{background:var(--dark-bg);min-height:100vh;display:flex;justify-content:cen
 .uinfo{flex:1;min-width:0}
 .uem{font-size:14px;font-weight:700;word-break:break-all}
 .ubadge{display:inline-block;margin-top:3px;font-size:10px;font-weight:800;padding:2px 9px;border-radius:999px;letter-spacing:.5px}
+.adm-reg{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;margin-bottom:14px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.02))}
+.adm-reg b{display:block;font-size:14px;font-weight:800}.adm-reg span{display:block;margin-top:2px;font-size:12px;color:#a1a1aa}
+.adm-reg-sw{flex:none;width:54px;height:30px;border-radius:999px;border:0;background:#22c55e;position:relative;cursor:pointer;transition:background .25s;padding:0}
+.adm-reg-sw i{position:absolute;top:3px;left:27px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .25s;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.adm-reg-sw.off{background:#F55246}.adm-reg-sw.off i{left:3px}.adm-reg-sw:disabled{opacity:.5}
+.scene .atab.closed{opacity:.55}.scene .atab.closed::after{content:' 🔒'}
 .ub-inf{background:rgba(168,85,247,.22);color:#d8b4fe}.ub-ok{background:rgba(74,222,128,.15);color:#4ade80}.ub-zero{background:rgba(255,122,0,.18);color:#FFB347}.ub-bk{background:rgba(245,82,70,.22);color:#ff8a80}.ub-ad{background:rgba(250,204,21,.18);color:#facc15}
 .ucr{text-align:center}.ucr b{display:block;font-size:26px;font-weight:900;color:var(--primary);line-height:1}.ucr span{font-size:9px;color:#a1a1aa;text-transform:uppercase}
 .uact{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
@@ -695,6 +701,10 @@ linear-gradient(var(--gv-pink),var(--gv-pink)) 100% 100%/16px 2px no-repeat,line
     <button class="adm-hist-btn" id="admHistBtn" type="button">📜 Historial de uso</button>
     <button class="adm-hist-btn" id="admAnnBtn" type="button" style="margin-top:8px">📣 Enviar aviso a todos</button>
     <button class="adm-hist-btn" id="admMusBtn" type="button" style="margin-top:8px">🎵 Música del login</button>
+    <div class="adm-reg" id="admReg">
+      <div><b>Registro de nuevos usuarios</b><span id="admRegState">Cargando...</span></div>
+      <button type="button" class="adm-reg-sw" id="admRegBtn" aria-label="Abrir o cerrar registro" aria-pressed="true"><i></i></button>
+    </div>
     <div class="adm-stats" id="admStats"></div>
     <input id="admSearch" class="adm-search" placeholder="🔎 Buscar por correo...">
     <div class="adm-chips" id="admChips">
@@ -4553,8 +4563,50 @@ function switchMode(mode) {
     ? 'Crea tu contraseña y te enviaremos un código a tu correo'
     : 'Inicia sesión con tu cuenta verificada');
 }
+/* ---------- REGISTRO ABIERTO / CERRADO (lo controla el administrador) ---------- */
+let regOpen = true;   // si no se puede leer el ajuste, el registro queda abierto (no se rompe nada)
+const REG_CLOSED_MSG = 'El registro de nuevos usuarios está cerrado por el momento. Si ya tienes cuenta, inicia sesión.';
+function renderRegCard() {
+  const sw = $('admRegBtn'), st = $('admRegState');
+  if (!sw || !st) return;
+  sw.classList.toggle('off', !regOpen);
+  sw.setAttribute('aria-pressed', regOpen ? 'true' : 'false');
+  st.textContent = regOpen ? '🔓 ABIERTO · cualquiera puede crear cuenta' : '🔒 CERRADO · nadie nuevo puede registrarse';
+}
+function applyRegState() {
+  tabRegister.classList.toggle('closed', !regOpen);
+  if (!regOpen && isRegisterMode) switchMode('login');
+  renderRegCard();
+}
+async function fetchRegOpen() {
+  if (!db) return regOpen;
+  try {
+    const { data, error } = await db.from('app_settings').select('value').eq('key', 'registration_open').maybeSingle();
+    if (!error && data) regOpen = !(data.value === false || data.value === 'false');
+  } catch (e) {}
+  applyRegState();
+  return regOpen;
+}
+$('admRegBtn').addEventListener('click', async () => {
+  const want = !regOpen;
+  if (!confirm(want ? '¿ABRIR el registro de nuevos usuarios?' : '¿CERRAR el registro de nuevos usuarios?\nLos usuarios que ya existen no se ven afectados.')) return;
+  const sw = $('admRegBtn'); sw.disabled = true;
+  const { error } = await db.rpc('admin_set_registration', { flag: want });
+  sw.disabled = false;
+  if (error) { alert('No se pudo cambiar el registro: ' + error.message + '\n\nSi dice que la función no existe, ejecuta primero el SQL del registro en Supabase.'); return; }
+  regOpen = want; applyRegState();
+});
+
 tabLogin.addEventListener('click', () => switchMode('login'));
-tabRegister.addEventListener('click', () => switchMode('register'));
+tabRegister.addEventListener('click', () => {
+  if (!regOpen) {
+    setStatus(REG_CLOSED_MSG, 'err');
+    fetchRegOpen().then(o => { if (o) setStatus('Ya se abrió el registro. Toca Register de nuevo.', 'ok'); });
+    return;
+  }
+  switchMode('register');
+});
+fetchRegOpen();
 
 /* ---------- Login / Registro ---------- */
 authForm.addEventListener('submit', async (e) => {
@@ -4574,6 +4626,7 @@ authForm.addEventListener('submit', async (e) => {
       authBtn.disabled = false;
       return setStatus('Las contraseñas no coinciden.', 'err');
     }
+    if (!(await fetchRegOpen())) { authBtn.disabled = false; switchMode('login'); return setStatus(REG_CLOSED_MSG, 'err'); }
     authBtn.textContent = 'Sending code...';
     const { data, error } = await db.auth.signUp({
       email, password,
@@ -4582,7 +4635,7 @@ authForm.addEventListener('submit', async (e) => {
     authBtn.disabled = false;
     authBtn.textContent = 'Create account';
 
-    if (error) return setStatus('Error en registro: ' + error.message, 'err');
+    if (error) return setStatus(/registro_cerrado|Database error saving/i.test(error.message) ? REG_CLOSED_MSG : 'Error en registro: ' + error.message, 'err');
 
     if (data.user && data.user.identities && data.user.identities.length === 0) {
       return setStatus('Este correo ya está registrado. Inicia sesión.', 'err');
@@ -4666,13 +4719,18 @@ $('googleBtn').addEventListener('click', async () => {
     try { history.replaceState(null, '', location.pathname); } catch (e) {}
     if (errM) {
       let msg = errM[1]; try { msg = decodeURIComponent(msg.replace(/\+/g, ' ')); } catch (e) {}
-      return setStatus('Google: ' + msg, 'err');
+      return setStatus(/registro_cerrado|Database error saving/i.test(msg) ? REG_CLOSED_MSG : 'Google: ' + msg, 'err');
     }
     if (!db) return setStatus('Error: no se pudo conectar con Supabase.', 'err');
     setStatus('Verificando tu cuenta de Google...', 'ok');
     const { data } = await db.auth.getSession();
     const user = data && data.session && data.session.user;
     if (!user) return setStatus('No se pudo completar el inicio con Google. Intenta de nuevo.', 'err');
+    // Registro cerrado: una cuenta de Google recién creada no entra (las existentes sí)
+    if ((Date.now() - new Date(user.created_at).getTime()) < 90000 && !(await fetchRegOpen())) {
+      try { await db.auth.signOut(); } catch (e) {}
+      return setStatus(REG_CLOSED_MSG, 'err');
+    }
     // Cuenta nueva: guarda el vehículo elegido en la pestaña "Registrarse"
     try {
       const v = sessionStorage.getItem('gVehicle');
@@ -4977,6 +5035,7 @@ const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 let adminUsers = [], admFilter = 'all';
 
 async function loadAdmin() {
+  fetchRegOpen();
   const { data, error } = await db.rpc('admin_list_users');
   if (error) { $('adminList').innerHTML = '<p style="padding:14px;color:#F55246">Error: ' + esc(error.message) + '</p>'; return; }
   adminUsers = data || [];
