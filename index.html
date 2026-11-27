@@ -76,7 +76,7 @@ body{background:var(--dark-bg);min-height:100vh;display:flex;justify-content:cen
 .uinfo{flex:1;min-width:0}
 .uem{font-size:14px;font-weight:700;word-break:break-all}
 .ubadge{display:inline-block;margin-top:3px;font-size:10px;font-weight:800;padding:2px 9px;border-radius:999px;letter-spacing:.5px}
-.ub-ok{background:rgba(74,222,128,.15);color:#4ade80}.ub-zero{background:rgba(255,122,0,.18);color:#FFB347}.ub-bk{background:rgba(245,82,70,.22);color:#ff8a80}.ub-ad{background:rgba(250,204,21,.18);color:#facc15}
+.ub-inf{background:rgba(168,85,247,.22);color:#d8b4fe}.ub-ok{background:rgba(74,222,128,.15);color:#4ade80}.ub-zero{background:rgba(255,122,0,.18);color:#FFB347}.ub-bk{background:rgba(245,82,70,.22);color:#ff8a80}.ub-ad{background:rgba(250,204,21,.18);color:#facc15}
 .ucr{text-align:center}.ucr b{display:block;font-size:26px;font-weight:900;color:var(--primary);line-height:1}.ucr span{font-size:9px;color:#a1a1aa;text-transform:uppercase}
 .uact{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .ab{border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.07);color:#fff;border-radius:10px;padding:8px 11px;font-size:12px;font-weight:800;cursor:pointer}
@@ -698,7 +698,7 @@ linear-gradient(var(--gv-pink),var(--gv-pink)) 100% 100%/16px 2px no-repeat,line
     <div class="adm-stats" id="admStats"></div>
     <input id="admSearch" class="adm-search" placeholder="🔎 Buscar por correo...">
     <div class="adm-chips" id="admChips">
-      <button class="chip on" data-f="all">Todos</button><button class="chip" data-f="ok">Con créditos</button><button class="chip" data-f="zero">Sin créditos</button><button class="chip" data-f="blk">Bloqueados</button>
+      <button class="chip on" data-f="all">Todos</button><button class="chip" data-f="ok">Con créditos</button><button class="chip" data-f="inf">♾️ Infinito</button><button class="chip" data-f="zero">Sin créditos</button><button class="chip" data-f="blk">Bloqueados</button>
     </div>
     <div id="adminList"></div>
   </div>
@@ -1155,6 +1155,14 @@ linear-gradient(var(--gv-pink),var(--gv-pink)) 100% 100%/16px 2px no-repeat,line
         html.dark .stage2-collapse-btn { background: #2a2e37; color: #fff; }
         #stage-2.s2-up .stage2-collapse-btn { display: flex; }
 
+
+        /* Botón de mensaje naranja (idéntico a la referencia) */
+        .fab.fab-chat { position: relative; background: #ff5e16; color: #ffffff; border-radius: 16px; box-shadow: 0 4px 14px rgba(255,94,22,0.35); }
+        html.dark .fab.fab-chat { background: #ff5e16; color: #ffffff; box-shadow: 0 4px 16px rgba(255,94,22,0.4); }
+        .fab-chat .fab-smile, html.dark .fab-chat .fab-smile { stroke: #ff5e16; }
+        .fab-chat svg { width: 25px; height: 25px; }
+        .fab-badge { position: absolute; top: -7px; right: -6px; min-width: 17px; height: 17px; padding: 0 4px; box-sizing: border-box; border-radius: 999px; background: #ff415d; color: #ffffff; font-size: 11px; font-weight: 800; line-height: 17px; text-align: center; box-shadow: 0 0 0 2px #ffffff; pointer-events: none; }
+        html.dark .fab-badge { box-shadow: 0 0 0 2px #2a2e37; }
         .hide-scrollbar::-webkit-scrollbar { display: none; }
 
         input[type=number]::-webkit-inner-spin-button, 
@@ -1996,12 +2004,13 @@ html.dark #shared-top-badge .balance-amount { color: #fff; }
 
     <div id="shared-fabs" class="absolute right-4 top-[55%] -translate-y-1/2 z-[1000] flex flex-col gap-[15px] opacity-0 pointer-events-none translate-x-8 transition-all duration-500 ease-out">
         <!-- BOTÓN CHAT FLOTANTE -->
-        <button class="btn-open-chat-trigger fab" aria-label="Chat">
+        <button class="btn-open-chat-trigger fab fab-chat" aria-label="Chat">
             <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
                 <rect x="2" y="3.5" width="20" height="14.5" rx="5" fill="currentColor"/>
                 <path d="M11.4 17.4 L15.6 21.4 L16.8 17.4 Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
                 <path class="fab-smile" d="M8.4 10.2 Q12 13.8 15.6 10.2" fill="none" stroke-width="2" stroke-linecap="round"/>
             </svg>
+            <span id="fab-chat-badge" class="fab-badge">1</span>
         </button>
         <!-- BOTÓN LISTA / MAPA (cambia entre Etapa 2 y Etapa 3) -->
         <button id="btn-toggle-stage" class="fab" aria-label="Lista de pedidos">
@@ -2951,6 +2960,7 @@ html.dark #shared-top-badge .balance-amount { color: #fff; }
         // CRÉDITOS: para avanzar con "Tengo el pedido" hace falta crédito (lo valida la página principal)
         function creditGate(kind) {
             try {
+                if (window.parent && (window.parent.appInfinite || window.parent.appIsAdmin)) return Promise.resolve(true);
                 if (window.parent && typeof window.parent.requireCredits === 'function') {
                     return Promise.resolve(window.parent.requireCredits(kind));
                 }
@@ -4690,9 +4700,13 @@ function setupContact(user) {
 }
 
 let appOpen = false, lastCredits = null, rtChan = null, toastTimer;
+// CRÉDITO INFINITO: el admin guarda un saldo gigante (INF_CREDITS) y la app lo trata como ilimitado (no descuenta).
+const INF_CREDITS = 1000000000;
+const isInf = c => Number(c) >= 900000000;
+const fmtCr = c => isInf(c) ? '∞' : c;
 function notifyCredit(n) {
-  $('toastTitle').textContent = '¡Nuevo crédito agregado! 🎉';
-  $('toastMsg').textContent = 'Ahora tienes ' + n + (n === 1 ? ' crédito' : ' créditos') + ' disponibles ⚡';
+  $('toastTitle').textContent = isInf(n) ? '¡Crédito infinito activado! ♾️' : '¡Nuevo crédito agregado! 🎉';
+  $('toastMsg').textContent = isInf(n) ? 'Ahora tienes créditos ilimitados ⚡' : 'Ahora tienes ' + n + (n === 1 ? ' crédito' : ' créditos') + ' disponibles ⚡';
   $('toast').classList.add('show');
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => $('toast').classList.remove('show'), 6000);
@@ -4713,7 +4727,8 @@ function handleProfileChange(user, p) {
   if (!p) return;
   if (lastCredits !== null && p.credits > lastCredits) notifyCredit(p.credits);
   lastCredits = p.credits;
-  if (appOpen) $('creditPill').textContent = '💳 ' + p.credits;
+  window.appInfinite = isInf(p.credits);
+  if (appOpen) $('creditPill').textContent = '💳 ' + fmtCr(p.credits);
   if (p.blocked && !p.is_admin) {
     if (appOpen) { location.reload(); }
     else showView(blockedView);
@@ -4738,7 +4753,7 @@ function showTopBar() {
   clearTimeout(barTimer);
   barTimer = setTimeout(() => $('topBar').style.display = 'none', 30000); }$('topTap').addEventListener('click', async () => {
   const p = window.appUser && await getProfile(window.appUser);
-  if (p) $('creditPill').textContent = '💳 ' + p.credits;
+  if (p) { $('creditPill').textContent = '💳 ' + fmtCr(p.credits); window.appInfinite = isInf(p.credits); }
   showTopBar();
 });
 
@@ -4752,6 +4767,7 @@ async function onLoginSuccess(user) {
     return setStatus('No se encontró tu perfil de créditos. Contacta al administrador.', 'err');
   }
   lastCredits = prof.credits;
+  window.appInfinite = isInf(prof.credits);
   setupContact(user);
   startRealtime(user);
   if (prof.blocked && !prof.is_admin) {
@@ -4795,7 +4811,7 @@ async function onLoginSuccess(user) {
   });
   frame.srcdoc = src;
   frame.style.display = 'block';
-  $('creditPill').textContent = '💳 ' + prof.credits;
+  $('creditPill').textContent = '💳 ' + fmtCr(prof.credits);
   if (prof.is_admin) $('adminBtn').style.display = 'block';$('topTap').style.display = 'block';
   window.appUser = user;
   showTopBar();
@@ -4844,6 +4860,7 @@ let creditBusy = false;
 // Devuelve true si puede avanzar; si no, muestra el aviso y devuelve false.
 window.requireCredits = async function (kind) {
   if (window.appIsAdmin) return true;               // el administrador no gasta créditos
+  if (window.appInfinite) return true;              // crédito infinito: sin consulta ni descuento (sin pausa)
   if (!db || !window.appUser) return true;
   if (creditBusy) return false;
   creditBusy = true;
@@ -4856,6 +4873,7 @@ window.requireCredits = async function (kind) {
       return false;
     }
     if (p.blocked && !p.is_admin) { location.reload(); return false; }
+    if (isInf(p.credits)) return true;   // crédito infinito: nunca se descuenta
     if (p.credits < need) { showNoCredits(); return false; }
     let left = p.credits;
     for (let i = 0; i < cost; i++) {
@@ -4967,7 +4985,7 @@ async function loadAdmin() {
 
 function renderAdmin() {
   const total = adminUsers.length;
-  const sumCr = adminUsers.reduce((a, u) => a + u.credits, 0);
+  const sumCr = adminUsers.filter(u => !isInf(u.credits)).reduce((a, u) => a + u.credits, 0);
   const zero = adminUsers.filter(u => u.credits <= 0 && !u.blocked && !u.is_admin).length;
   const blk = adminUsers.filter(u => u.blocked).length;
   
@@ -4977,16 +4995,17 @@ function renderAdmin() {
   const q = $('admSearch').value.trim().toLowerCase();
   const rows = adminUsers.filter(u => (u.email || '').toLowerCase().includes(q) && (
     admFilter === 'all' || (admFilter === 'ok' && u.credits > 0 && !u.blocked) ||
-    (admFilter === 'zero' && u.credits <= 0 && !u.blocked) || (admFilter === 'blk' && u.blocked)));
+    (admFilter === 'zero' && u.credits <= 0 && !u.blocked) || (admFilter === 'blk' && u.blocked) ||
+    (admFilter === 'inf' && isInf(u.credits))));
   
   $('adminList').innerHTML = rows.length ? rows.map(u => {
-    const st = u.is_admin ? ['ub-ad', '👑 ADMIN'] : u.blocked ? ['ub-bk', '⛔ BLOQUEADO'] : u.credits > 0 ? ['ub-ok', '✅ ACTIVO'] : ['ub-zero', '⚠️ SIN CRÉDITOS'];
+    const st = u.is_admin ? ['ub-ad', '👑 ADMIN'] : u.blocked ? ['ub-bk', '⛔ BLOQUEADO'] : isInf(u.credits) ? ['ub-inf', '♾️ INFINITO'] : u.credits > 0 ? ['ub-ok', '✅ ACTIVO'] : ['ub-zero', '⚠️ SIN CRÉDITOS'];
     const id = u.id;
     return `<div class="ucard ${u.blocked ? 'blk' : ''}">
       <div class="urow">
         <div class="uav">${esc((u.email || '?')[0].toUpperCase())}</div>
         <div class="uinfo"><div class="uem">${esc(u.email)}</div><span class="ubadge ${st[0]}">${st[1]}</span></div>
-        <div class="ucr"><b>${u.credits}</b><span>créditos</span></div>
+        <div class="ucr"><b>${fmtCr(u.credits)}</b><span>créditos</span></div>
       </div>
       
       <div class="uact">
@@ -4995,6 +5014,9 @@ function renderAdmin() {
         <button class="ab g" data-act="add" data-id="${id}" data-d="5">+5</button>
         <button class="ab g" data-act="add" data-id="${id}" data-d="10">+10</button>
         <button class="ab" data-act="add" data-id="${id}" data-d="${-u.credits}">Dejar en 0</button>
+        ${u.is_admin ? '' : isInf(u.credits)
+          ? `<button class="ab v" data-act="inf" data-id="${id}" data-on="false">✖ Quitar infinito</button>`
+          : `<button class="ab g" data-act="inf" data-id="${id}" data-on="true">♾️ Crédito infinito</button>`}
       </div>
       
       <div class="ucus" style="margin-top: 10px; padding: 6px; background: rgba(0,0,0,0.3); border-radius: 12px;">
@@ -5340,6 +5362,11 @@ $('adminList').addEventListener('click', async (e) => {
     const v = parseInt($('c_' + id).value, 10);
     if (isNaN(v) || v === 0) { btn.disabled = false; return alert('Escribe una cantidad válida (ej: 25 o -3)'); }
     res = await db.rpc('admin_add_credits', { target: id, delta: v });
+  } else if (btn.dataset.act === 'inf') {
+    const on = btn.dataset.on === 'true';
+    if (!confirm((on ? '¿Dar crédito INFINITO a ' : '¿Quitar el crédito infinito a ') + (u ? u.email : 'este usuario') + '?')) { btn.disabled = false; return; }
+    const cur = u ? u.credits : 0;
+    res = await db.rpc('admin_add_credits', { target: id, delta: on ? (INF_CREDITS - cur) : -cur });
   } else if (btn.dataset.act === 'block') {
     const b = btn.dataset.b === 'true';
     if (!confirm((b ? '¿Bloquear a ' : '¿Desbloquear a ') + (u ? u.email : 'este usuario') + '?')) { btn.disabled = false; return; }
